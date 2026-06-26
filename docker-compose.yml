@@ -1,0 +1,44 @@
+services:
+  backend:
+    container_name: bi_backend
+    image: bi-backend:latest
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    env_file:
+      - backend/.env.common
+      - backend/.env.prod
+
+    volumes:
+      - /var/run/postgresql:/var/run/postgresql
+      - /opt/bi_service/uploads:/app/backend/uploads
+
+    environment:
+      ENV: "prod"
+      SERVICE_OWNER: "backend"
+      PORT: "8002"
+      DATABASE_URL: "postgresql+asyncpg://${DB_USER}:${DB_PASS}@/${DB_NAME}?host=/var/run/postgresql"
+
+    ports:
+      - "8002:8002"
+
+    restart: always
+
+  frontend:
+    container_name: bi_frontend
+    image: bi-frontend:latest
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+
+    ports:
+      - "5174:80"
+
+    depends_on:
+      - backend
+
+    restart: always
+
+volumes:
+  backend_uploads:

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+.playwright-mcp/
+.env.local
+ docs/
+ .claude/
+# Node
+node_modules/
+dist/
+
+# Local data
+backend/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+
